@@ -1,0 +1,11 @@
+{
+  "id": "863997c8837cdb5d69c37877577443ab",
+  "metric_name": "ValueDrift(column=station,method=jensenshannon,threshold=0.1)",
+  "config": {
+    "type": "evidently:metric_v2:ValueDrift",
+    "column": "station",
+    "method": "jensenshannon",
+    "threshold": 0.1
+  },
+  "value": 0.37120592258963875
+}

@@ -1,0 +1,28 @@
+{
+  "winner": "Градиентный бустинг",
+  "best_cv_f1": 0.7088486315751905,
+  "candidates": [
+    {
+      "model": "Случайный лес",
+      "cv_f1": 0.7030592199572089,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 8,
+        "n_estimators": 120
+      }
+    },
+    {
+      "model": "Градиентный бустинг",
+      "cv_f1": 0.7088486315751905,
+      "params": {
+        "n_estimators": 80,
+        "max_depth": 4,
+        "learning_rate": 0.1257367805962795
+      }
+    }
+  ],
+  "model_registry": "kis_journal",
+  "model_version": 1,
+  "run_id": "6b844f40b2144a389815b8fe1c2adff0",
+  "train_sha256": "52b04cfbb7a6fbb862194de3304a4a307826b2149ad93dfc8d992fe342a50bc5"
+}
