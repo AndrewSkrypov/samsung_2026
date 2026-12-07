@@ -1,0 +1,18 @@
+{
+  "features": [
+    "events",
+    "denied",
+    "setpoint",
+    "ack",
+    "engineer_share",
+    "denied_share",
+    "setpoint_share",
+    "active_minutes"
+  ],
+  "experiment": "kis_journal",
+  "registry": "kis_journal",
+  "column": "station",
+  "method": "jensenshannon",
+  "threshold": 0.1,
+  "example": "test-0005"
+}

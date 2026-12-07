@@ -1,0 +1,59 @@
+{
+  "name": "Журнал событий АСУ ТП",
+  "nodes": [
+    {
+      "parameters": {
+        "topic": "journal-events",
+        "groupId": "journal-n8n-v1",
+        "options": {
+          "fromBeginning": true,
+          "jsonParseMessage": true,
+          "onlyMessage": true
+        },
+        "resolveOffset": "onSuccess"
+      },
+      "id": "c07716a9-9b37-44b5-b033-66d1b3d793ca",
+      "name": "Событие Kafka",
+      "type": "n8n-nodes-base.kafkaTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://service:8080/events",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.window ? $json : $json.message }}",
+        "options": {}
+      },
+      "id": "026fba3b-5527-4e78-a44d-1f24bf87b336",
+      "name": "Запись события",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Событие Kafka": {
+      "main": [
+        [
+          {
+            "node": "Запись события",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

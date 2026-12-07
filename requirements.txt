@@ -1,0 +1,7 @@
+-r requirements-runtime.txt
+httpx==0.29.0
+mlflow-skinny==3.8.1
+evidently==0.7.20
+optuna==4.6.0
+dvc==3.66.1
+SQLAlchemy==2.0.44

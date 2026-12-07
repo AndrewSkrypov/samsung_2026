@@ -1,0 +1,190 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python simulate.py
+    deps:
+    - path: journal.py
+      hash: md5
+      md5: 5b5edc03e7154ef756f3386b73265d96
+      size: 817
+    - path: simulate.py
+      hash: md5
+      md5: b509a5f880c01fb78acc4cc3dd264468
+      size: 2655
+    outs:
+    - path: data/drift.csv
+      hash: md5
+      md5: 2da0a67153d5686047df06a5a951f30e
+      size: 7219
+    - path: data/raw.csv
+      hash: md5
+      md5: dacad936820acb15fdf8354ef547b491
+      size: 620541
+    - path: data/windows.csv
+      hash: md5
+      md5: d16411fb8e707da38172a6345385a904
+      size: 101635
+  prepare:
+    cmd: python course.py prepare
+    deps:
+    - path: course.py
+      hash: md5
+      md5: fb9ac24550699447c092c77f71f071e5
+      size: 8817
+    - path: data/raw.csv
+      hash: md5
+      md5: dacad936820acb15fdf8354ef547b491
+      size: 620541
+    - path: data/windows.csv
+      hash: md5
+      md5: d16411fb8e707da38172a6345385a904
+      size: 101635
+    - path: journal.py
+      hash: md5
+      md5: 5b5edc03e7154ef756f3386b73265d96
+      size: 817
+    - path: simulate.py
+      hash: md5
+      md5: b509a5f880c01fb78acc4cc3dd264468
+      size: 2655
+    - path: topic.json
+      hash: md5
+      md5: 9c78d9dd24af31761dc0b2d503355b41
+      size: 321
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: 6e973d54854a902b49d37c2bb92dc2b1
+      size: 31578
+    - path: data/train.csv
+      hash: md5
+      md5: 710f67af285056e12b813d2a07236d59
+      size: 64193
+  train:
+    cmd: python course.py train
+    deps:
+    - path: course.py
+      hash: md5
+      md5: fb9ac24550699447c092c77f71f071e5
+      size: 8817
+    - path: data/train.csv
+      hash: md5
+      md5: 710f67af285056e12b813d2a07236d59
+      size: 64193
+    - path: journal.py
+      hash: md5
+      md5: 5b5edc03e7154ef756f3386b73265d96
+      size: 817
+    - path: requirements.txt
+      hash: md5
+      md5: 96edc5c2247fffdb8d7a5d6a5d4f200a
+      size: 126
+    - path: simulate.py
+      hash: md5
+      md5: b509a5f880c01fb78acc4cc3dd264468
+      size: 2655
+    - path: topic.json
+      hash: md5
+      md5: 9c78d9dd24af31761dc0b2d503355b41
+      size: 321
+    outs:
+    - path: results/grid_scores.csv
+      hash: md5
+      md5: aad12d7e384fb8dddf0eff18ac455998
+      size: 651
+    - path: results/model.joblib
+      hash: md5
+      md5: 9c68595aa0197d61a01e95c8d7354c6f
+      size: 58744
+    - path: results/optuna_scores.csv
+      hash: md5
+      md5: f3d308456955f871a7ad950636b4cd20
+      size: 1451
+    - path: results/training.json
+      hash: md5
+      md5: c45cfeefbc781cef30399b620717b341
+      size: 763
+  evaluate:
+    cmd: python course.py evaluate
+    deps:
+    - path: course.py
+      hash: md5
+      md5: fb9ac24550699447c092c77f71f071e5
+      size: 8817
+    - path: data/test.csv
+      hash: md5
+      md5: 6e973d54854a902b49d37c2bb92dc2b1
+      size: 31578
+    - path: journal.py
+      hash: md5
+      md5: 5b5edc03e7154ef756f3386b73265d96
+      size: 817
+    - path: results/model.joblib
+      hash: md5
+      md5: 9c68595aa0197d61a01e95c8d7354c6f
+      size: 58744
+    - path: simulate.py
+      hash: md5
+      md5: b509a5f880c01fb78acc4cc3dd264468
+      size: 2655
+    - path: topic.json
+      hash: md5
+      md5: 9c78d9dd24af31761dc0b2d503355b41
+      size: 321
+    outs:
+    - path: results/evaluation.json
+      hash: md5
+      md5: 1b037fb9387ec7f923d0c6b2cb1521c6
+      size: 747
+    - path: results/predictions.csv
+      hash: md5
+      md5: fa7798f644b04d19a5e2a08269de798d
+      size: 22037
+  monitor:
+    cmd: python course.py monitor
+    deps:
+    - path: course.py
+      hash: md5
+      md5: fb9ac24550699447c092c77f71f071e5
+      size: 8817
+    - path: data/drift.csv
+      hash: md5
+      md5: 2da0a67153d5686047df06a5a951f30e
+      size: 7219
+    - path: journal.py
+      hash: md5
+      md5: 5b5edc03e7154ef756f3386b73265d96
+      size: 817
+    - path: requirements.txt
+      hash: md5
+      md5: 96edc5c2247fffdb8d7a5d6a5d4f200a
+      size: 126
+    - path: simulate.py
+      hash: md5
+      md5: b509a5f880c01fb78acc4cc3dd264468
+      size: 2655
+    - path: topic.json
+      hash: md5
+      md5: 9c78d9dd24af31761dc0b2d503355b41
+      size: 321
+    outs:
+    - path: results/drift_summary.json
+      hash: md5
+      md5: 453b669f517f2ee8790ce67294d4bd15
+      size: 76
+    - path: results/evidently_changed.html
+      hash: md5
+      md5: ebd07992c3874fb4262bdb05884aa447
+      size: 3665024
+    - path: results/evidently_changed.json
+      hash: md5
+      md5: 9e61ac5629650df6e566135fa9dac8e9
+      size: 314
+    - path: results/evidently_control.html
+      hash: md5
+      md5: 98aa61a80659062723030d716ab700ea
+      size: 3664995
+    - path: results/evidently_control.json
+      hash: md5
+      md5: c93cb066777a58bbb3a8c343aba2baee
+      size: 315
